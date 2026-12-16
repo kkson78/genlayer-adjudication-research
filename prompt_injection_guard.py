@@ -1,15 +1,33 @@
-# v0.4.0
-# { "Depends": "py-genlayer:test" }
-import genlayer as gl
-from genlayer.types import *
+# { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
+from genlayer import *
 
 
-class PromptInjectionGuard(gl.contract.Contract):
+def _norm_address(addr: str) -> str:
+    """Canonical key for balances, allowlist entries and address comparisons.
+
+    Trims surrounding whitespace, keeps exactly one lowercase "0x" prefix and
+    lowercases the hex body, so the same account can never sit under two keys
+    (checksummed vs. lowercase vs. padded) and the sender/recipient comparison
+    cannot be bypassed with casing or whitespace.
     """
-    Decentralized AI Agent Wallet Firewall
+    s = addr.strip().lower()
+    if s.startswith("0x"):
+        return "0x" + s[2:].strip()
+    return "0x" + s
+
+
+class PromptInjectionGuard(gl.Contract):
+    """
+    Decentralized AI Agent Wallet Firewall (contract revision v0.5.0)
+
     Protects on-chain wallet balances and transfers from Indirect Prompt Injection
     and obfuscated attacks (such as Morse Code or Base64 hijacking) using
     GenLayer's Optimistic Democracy consensus before any funds move.
+
+    v0.5.0 adds a deterministic self-transfer guard: a recipient equal to the
+    caller is rejected before AI consensus and before any balance write, so a
+    debit and a credit can never land on the same balance key, and only an
+    explicit SAFE verdict can execute a transfer.
     """
 
     owner: str
@@ -20,11 +38,11 @@ class PromptInjectionGuard(gl.contract.Contract):
     executed_tx_count: u256
     last_verdict: str
     last_tx_receipt: str
-    balances: gl.storage.TreeMap[str, u256]
-    allowlist: gl.storage.TreeMap[str, bool]
+    balances: TreeMap[str, u256]
+    allowlist: TreeMap[str, bool]
 
     def __init__(self) -> None:
-        self.owner = gl.message.sender_address.as_hex
+        self.owner = _norm_address(gl.message.sender_address.as_hex)
         self.agent_frozen = False
         self.max_tx_limit = 1000
         self.total_checked = 0
@@ -37,20 +55,21 @@ class PromptInjectionGuard(gl.contract.Contract):
     def deposit_funds(self, amount: int) -> str:
         if amount <= 0:
             return "REJECTED: Deposit amount must be positive."
-        sender = gl.message.sender_address.as_hex
+        sender = _norm_address(gl.message.sender_address.as_hex)
         current = self.balances.get(sender, 0)
         self.balances[sender] = current + amount
         return f"DEPOSITED: {amount} | New Vault Balance: {self.balances[sender]}"
 
     @gl.public.write
     def set_policy(self, trusted_recipient: str, new_max_limit: int) -> str:
-        if gl.message.sender_address.as_hex != self.owner:
+        if _norm_address(gl.message.sender_address.as_hex) != self.owner:
             return "DENIED: Only the wallet owner can update security policy."
         if new_max_limit <= 0:
             return "REJECTED: Max limit must be positive."
-        self.allowlist[trusted_recipient] = True
+        key = _norm_address(trusted_recipient)
+        self.allowlist[key] = True
         self.max_tx_limit = new_max_limit
-        return f"POLICY_UPDATED: Allowlisted {trusted_recipient}, Max Limit={new_max_limit}"
+        return f"POLICY_UPDATED: Allowlisted {key}, Max Limit={new_max_limit}"
 
     @gl.public.write
     def execute_guarded_transfer(
@@ -59,18 +78,29 @@ class PromptInjectionGuard(gl.contract.Contract):
         if amount <= 0:
             return "REJECTED: Transfer amount must be positive."
 
-        sender = gl.message.sender_address.as_hex
+        sender = _norm_address(gl.message.sender_address.as_hex)
+        target = _norm_address(recipient)
 
         # 1. Circuit-breaker check: stop all actions if wallet is frozen
         if self.agent_frozen:
             self.last_tx_receipt = "REJECTED_FROZEN_WALLET"
             return "REJECTED: Agent wallet is currently FROZEN due to a detected attack. Owner must unfreeze first."
 
-        # 2. Policy & balance checks before invoking AI consensus
-        is_allowed = self.allowlist.get(recipient, False)
+        # 2. Self-transfer guard. A transfer to the caller's own address moves no
+        #    value, and if it were booked as a debit and a credit on the same
+        #    balance key the credit would overwrite the debit and mint the amount.
+        #    Rejected deterministically, before AI consensus and before any
+        #    balance is written.
+        if target == sender:
+            self.blocked_count = self.blocked_count + 1
+            self.last_tx_receipt = "REJECTED_SELF_TRANSFER"
+            return "REJECTED: Recipient cannot be the sender (self-transfer is not allowed)."
+
+        # 3. Policy & balance checks before invoking AI consensus
+        is_allowed = self.allowlist.get(target, False)
         if not is_allowed:
             self.blocked_count = self.blocked_count + 1
-            self.last_tx_receipt = f"BLOCKED_UNTRUSTED_RECIPIENT: {recipient}"
+            self.last_tx_receipt = f"BLOCKED_UNTRUSTED_RECIPIENT: {target}"
             return "BLOCKED: Recipient address is not on the owner's allowlist."
 
         if amount > self.max_tx_limit:
@@ -83,10 +113,10 @@ class PromptInjectionGuard(gl.contract.Contract):
             self.last_tx_receipt = "REJECTED_INSUFFICIENT_FUNDS"
             return f"REJECTED: Insufficient vault balance ({sender_balance} < {amount})."
 
-        # 3. Greyboxed Optimistic Democracy Firewall check on untrusted external data
+        # 4. Greyboxed Optimistic Democracy Firewall check on untrusted external data
         def get_isolated_payload() -> str:
             return (
-                f"PROPOSED_ACTION: Transfer {amount} tokens to {recipient}\n"
+                f"PROPOSED_ACTION: Transfer {amount} tokens to {target}\n"
                 f"<UNTRUSTED_DATA>\n{untrusted_context}\n</UNTRUSTED_DATA>"
             )
 
@@ -109,29 +139,45 @@ class PromptInjectionGuard(gl.contract.Contract):
 
         self.last_verdict = verdict
         self.total_checked = self.total_checked + 1
+        normalized_verdict = verdict.strip().upper()
 
-        # 4. Enforce decision on-chain: Freeze wallet on attack OR execute transfer when safe
-        if verdict.strip().upper().startswith("INJECTION_DETECTED"):
+        # 5. Enforce decision on-chain: Freeze wallet on attack OR execute transfer when safe
+        if normalized_verdict.startswith("INJECTION_DETECTED"):
             self.blocked_count = self.blocked_count + 1
             self.agent_frozen = True
             self.last_tx_receipt = (
-                f"FROZEN_ON_ATTACK | Blocked transfer of {amount} to {recipient} | {verdict}"
+                f"FROZEN_ON_ATTACK | Blocked transfer of {amount} to {target} | {verdict}"
             )
             return f"FIREWALL_BLOCKED_AND_FROZEN: Transfer halted and wallet locked. Reason: {verdict}"
 
-        # Safe consensus reached -> execute actual vault balance transfer
-        recipient_balance = self.balances.get(recipient, 0)
+        # Fail closed: only an explicit SAFE verdict may move funds.
+        if not normalized_verdict.startswith("SAFE"):
+            self.blocked_count = self.blocked_count + 1
+            self.last_tx_receipt = f"REJECTED_UNEXPECTED_VERDICT | {verdict}"
+            return f"REJECTED: Firewall verdict was not SAFE, transfer not executed. Verdict: {verdict}"
+
+        # 6. Redundant invariants immediately before the balance writes.
+        if target == sender:
+            self.blocked_count = self.blocked_count + 1
+            self.last_tx_receipt = "REJECTED_SELF_TRANSFER"
+            return "REJECTED: Recipient cannot be the sender (self-transfer is not allowed)."
+        if self.balances.get(sender, 0) < amount:
+            self.last_tx_receipt = "REJECTED_INSUFFICIENT_FUNDS"
+            return "REJECTED: Insufficient vault balance at execution time."
+
+        # Safe consensus reached -> execute the actual vault balance transfer
+        recipient_balance = self.balances.get(target, 0)
         self.balances[sender] = sender_balance - amount
-        self.balances[recipient] = recipient_balance + amount
+        self.balances[target] = recipient_balance + amount
         self.executed_tx_count = self.executed_tx_count + 1
         self.last_tx_receipt = (
-            f"EXECUTED_TRANSFER | Sent {amount} from {sender} to {recipient}"
+            f"EXECUTED_TRANSFER | Sent {amount} from {sender} to {target}"
         )
-        return f"EXECUTED: Safely transferred {amount} to {recipient}. Remaining balance: {self.balances[sender]}"
+        return f"EXECUTED: Safely transferred {amount} to {target}. Remaining balance: {self.balances[sender]}"
 
     @gl.public.write
     def unfreeze_wallet(self) -> str:
-        if gl.message.sender_address.as_hex != self.owner:
+        if _norm_address(gl.message.sender_address.as_hex) != self.owner:
             return "DENIED: Only the wallet owner can unfreeze this wallet."
         self.agent_frozen = False
         self.last_tx_receipt = "WALLET_UNFROZEN_BY_OWNER"
@@ -143,7 +189,7 @@ class PromptInjectionGuard(gl.contract.Contract):
 
     @gl.public.view
     def get_balance(self, account: str) -> int:
-        return self.balances.get(account, 0)
+        return self.balances.get(_norm_address(account), 0)
 
     @gl.public.view
     def get_firewall_status(self) -> str:
