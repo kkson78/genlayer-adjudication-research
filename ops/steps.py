@@ -31,10 +31,11 @@ def record_tx(fn, args, tx, status, summary, sender):
     save_state(st)
 
 
-def do_write(address, fn, args, wallet="GENLAYER_AGENT_PRIVATE_KEY"):
+def do_write(address, fn, args, wallet="GENLAYER_AGENT_PRIVATE_KEY", value=0):
     acct, c = ctx(wallet)
-    print(f"write {fn} {args} from {acct.address}")
-    tx = c.write_contract(address=address, function_name=fn, args=args, fees=studio_fees(c))
+    print(f"write {fn} {args} value={value} from {acct.address}")
+    tx = c.write_contract(address=address, function_name=fn, args=args,
+                          value=value, fees=studio_fees(c))
     print("tx", tx)
     status, r = wait(c, tx, timeout_s=int(os.environ.get("GL_WAIT", "240")))
     summary = brief(r)
@@ -101,6 +102,11 @@ if __name__ == "__main__":
         do_write(rest[0], rest[1], parse(rest[2:]))
     elif cmd == "write2":
         do_write(rest[0], rest[1], parse(rest[2:]), W2)
+    elif cmd == "writev":
+        # payable call: steps.py writev <addr> <fn> <value_wei> [args...]
+        do_write(rest[0], rest[1], parse(rest[3:]), value=int(rest[2]))
+    elif cmd == "writev2":
+        do_write(rest[0], rest[1], parse(rest[3:]), W2, value=int(rest[2]))
     elif cmd in ("addr", "addr1"):
         print("wallet1", account("GENLAYER_AGENT_PRIVATE_KEY").address)
     elif cmd == "addr2":

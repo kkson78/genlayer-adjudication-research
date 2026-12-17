@@ -18,7 +18,7 @@ def _norm_address(addr: str) -> str:
 
 class PromptInjectionGuard(gl.Contract):
     """
-    Decentralized AI Agent Wallet Firewall (contract revision v0.5.0)
+    Decentralized AI Agent Wallet Firewall (contract revision v0.6.0)
 
     Protects on-chain wallet balances and transfers from Indirect Prompt Injection
     and obfuscated attacks (such as Morse Code or Base64 hijacking) using
@@ -28,6 +28,11 @@ class PromptInjectionGuard(gl.Contract):
     caller is rejected before AI consensus and before any balance write, so a
     debit and a credit can never land on the same balance key, and only an
     explicit SAFE verdict can execute a transfer.
+
+    v0.6.0 makes vault credit value-backed: deposit_funds is a payable method
+    that credits exactly gl.message.value (the GEN actually sent with the call)
+    and reverts on a zero-value call, so a vault balance can no longer be minted
+    from an unbacked caller-supplied number.
     """
 
     owner: str
@@ -51,14 +56,23 @@ class PromptInjectionGuard(gl.Contract):
         self.last_verdict = "NONE"
         self.last_tx_receipt = "NO_TRANSACTIONS_YET"
 
-    @gl.public.write
-    def deposit_funds(self, amount: int) -> str:
-        if amount <= 0:
-            return "REJECTED: Deposit amount must be positive."
+    @gl.public.write.payable
+    def deposit_funds(self) -> str:
+        """Credit exactly the value received with this call.
+
+        The credited amount is read only from gl.message.value, the GEN that
+        actually left the caller's account in this transaction. There is no
+        amount parameter, so a caller cannot name a number the contract did not
+        receive: the vault balance can only grow by value that was really paid
+        in. A call that sends nothing is reverted, never credited.
+        """
+        received = int(gl.message.value)
+        if received <= 0:
+            raise gl.vm.UserError("Must send a positive value.")
         sender = _norm_address(gl.message.sender_address.as_hex)
         current = self.balances.get(sender, 0)
-        self.balances[sender] = current + amount
-        return f"DEPOSITED: {amount} | New Vault Balance: {self.balances[sender]}"
+        self.balances[sender] = current + received
+        return f"DEPOSITED: {received} | New Vault Balance: {self.balances[sender]}"
 
     @gl.public.write
     def set_policy(self, trusted_recipient: str, new_max_limit: int) -> str:
