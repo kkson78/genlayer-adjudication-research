@@ -992,14 +992,17 @@ async function pollOnce() {
     }
   }
   // AI verdict tx
-  if (run.aiTx && state.phase === 'running' && !TERMINAL.has(run.aiStatus)) {
-    const s = await fetchTxStatus(run.aiTx);
-    if (s && s !== run.aiStatus) {
-      run.aiStatus = s; savePending(); renderRun();
-      if (DONE_OK.has(s)) await resolveVerdict();
-      else if (s === 'UNDETERMINED') { state.phase = 'undetermined'; savePending(); renderRun(); updateRunBtn(); }
-      else if (s === 'CANCELED' || s === 'TIMEOUT' || s === 'ERROR') { state.phase = 'error'; run.error = 'tx_' + s; savePending(); renderRun(); updateRunBtn(); }
+  if (run.aiTx && state.phase === 'running') {
+    if (!TERMINAL.has(run.aiStatus)) {
+      const s = await fetchTxStatus(run.aiTx);
+      if (s && s !== run.aiStatus) {
+        run.aiStatus = s; savePending(); renderRun();
+        if (s === 'UNDETERMINED') { state.phase = 'undetermined'; savePending(); renderRun(); updateRunBtn(); return; }
+        if (s === 'CANCELED' || s === 'TIMEOUT' || s === 'ERROR') { state.phase = 'error'; run.error = 'tx_' + s; savePending(); renderRun(); updateRunBtn(); return; }
+      }
     }
+    // verdict tx accepted (also covers resuming a page where it was accepted while away)
+    if (state.phase === 'running' && DONE_OK.has(run.aiStatus)) await resolveVerdict();
   }
 
   const run2 = state.run;
@@ -1044,13 +1047,21 @@ function bootstrap() {
   if (pendingRaw) {
     try {
       const p = JSON.parse(pendingRaw);
-      if (p && p.requestId) {
-        state.run = { ...p, verdict: '', kind: '', error: '', pollStop: false };
-        state.phase = 'running';
+      if (p && p.requestId && p.aiTx) {
+        state.run = { ...p, verdict: '', kind: '', error: '', pollStop: false, addressReady: true };
         $('promptText').value = p.text || '';
         updateCharCount();
-        // if it already finished while we were away, settle now
-        if (p.aiTx) startTimers(); else { state.phase = 'error'; state.run.error = 'submit: interrupted'; }
+        if (p.aiStatus === 'UNDETERMINED') {
+          state.phase = 'undetermined';
+        } else if (p.aiStatus === 'CANCELED' || p.aiStatus === 'TIMEOUT' || p.aiStatus === 'ERROR') {
+          state.phase = 'error'; state.run.error = 'tx_' + p.aiStatus;
+        } else {
+          state.phase = 'running';
+          startTimers();
+        }
+      } else {
+        // closed before the verdict transaction was submitted — start clean on the next tap
+        clearPending();
       }
     } catch (e) { clearPending(); }
   } else if (lastRaw) {
