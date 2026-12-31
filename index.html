@@ -1007,8 +1007,8 @@ async function pollOnce() {
 
   const run2 = state.run;
   if (!run2) { stopTimers(); return; }
-  const aiDone = !run2.aiTx || TERMINAL.has(run2.aiStatus) || state.phase !== 'running';
-  const depDone = !run2.depTx || TERMINAL.has(run2.depStatus) || run2.depStatus === 'failed';
+  const aiDone = state.phase !== 'running' || (!!run2.aiTx && TERMINAL.has(run2.aiStatus));
+  const depDone = run2.depTx ? (TERMINAL.has(run2.depStatus) || run2.depStatus === 'failed') : (state.phase !== 'running');
   if (aiDone && depDone) stopTimers();
 }
 
