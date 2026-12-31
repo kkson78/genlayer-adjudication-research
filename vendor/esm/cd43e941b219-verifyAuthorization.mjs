@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/authorization/verifyAuthorization */
+import{InvalidSValueError as n,InvalidYParityError as a}from"./84ed9241d9f3-transaction.mjs";import{getAddress as f}from"./6962e895962d-getAddress.mjs";import{isAddressEqual as d}from"./2e2c2a48893b-isAddressEqual.mjs";import{recoverAuthorizationAddress as s}from"./2b37e37e92e6-recoverAuthorizationAddress.mjs";async function p({address:t,authorization:i,signature:o}){let e=await(async()=>{try{return await s({authorization:i,signature:o})}catch(r){if(r instanceof a||r instanceof n)return;throw r}})();return e?d(f(t),e):!1}export{p as verifyAuthorization};
+//# sourceMappingURL=verifyAuthorization.mjs.map

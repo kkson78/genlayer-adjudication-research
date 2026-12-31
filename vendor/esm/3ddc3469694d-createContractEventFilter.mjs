@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/createContractEventFilter */
+import{encodeEventTopics as l}from"./5e92b395a146-encodeEventTopics.mjs";import{numberToHex as s}from"./0824605dcd18-toHex.mjs";import{createFilterRequestScope as u}from"./4cd1a8ae568c-createFilterRequestScope.mjs";async function h(r,a){let{address:m,abi:n,args:i,eventName:e,fromBlock:t,strict:p,toBlock:o}=a,f=u(r,{method:"eth_newFilter"}),d=e?l({abi:n,args:i,eventName:e}):void 0,c=await r.request({method:"eth_newFilter",params:[{address:m,fromBlock:typeof t=="bigint"?s(t):t,toBlock:typeof o=="bigint"?s(o):o,topics:d}]});return{abi:n,args:i,eventName:e,id:c,request:f(c),strict:!!p,type:"event"}}export{h as createContractEventFilter};
+//# sourceMappingURL=createContractEventFilter.mjs.map

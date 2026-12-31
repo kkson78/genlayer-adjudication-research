@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/siwe/verifySiweMessage */
+import{hashMessage as h}from"./5aa393e551fc-hashMessage.mjs";import{parseSiweMessage as l}from"./cff74079bf83-parseSiweMessage.mjs";import{validateSiweMessage as p}from"./88e414d174ba-validateSiweMessage.mjs";import{verifyHash as u}from"./7a936e1f769a-verifyHash.mjs";async function V(a,r){let{address:i,chainId:t,domain:n,message:s,nonce:o,scheme:d,signature:m,time:f=new Date,...c}=r,e=l(s);if(!e.address||!p({address:i,chainId:t,domain:n,message:e,nonce:o,scheme:d,time:f}))return!1;let g=h(s);return u(a,{address:e.address,hash:g,signature:m,...c})}export{V as verifySiweMessage};
+//# sourceMappingURL=verifySiweMessage.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getContractEvents */
+import{AbiEventNotFoundError as d}from"./ea423ea50e25-abi.mjs";import{getAbiItemInternal as p}from"./f7bf3e78d329-getAbiItem.mjs";import{getAction as b}from"./1ddad8783ea9-getAction.mjs";import{getLogs as l}from"./b6f05ff04116-getLogs.mjs";async function y(r,s){let{abi:o,address:c,args:a,blockHash:i,eventName:t,fromBlock:m,toBlock:f,strict:g}=s,e=t?p({abi:o,name:t},"event"):void 0;if(t&&!e)throw new d(t,{docsPath:"/docs/contract/getContractEvents"});let v=e?.anonymous?[e]:o.filter(n=>n.type==="event"&&(!t||n.name===t));return b(r,l,"getLogs")({address:c,args:a,blockHash:i,event:e,events:v,fromBlock:m,toBlock:f,strict:g})}export{y as getContractEvents};
+//# sourceMappingURL=getContractEvents.mjs.map

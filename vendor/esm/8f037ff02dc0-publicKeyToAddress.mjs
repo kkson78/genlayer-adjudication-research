@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/accounts/utils/publicKeyToAddress */
+import{BaseError as t}from"./67ffdb6fc7f3-base.mjs";import{checksumAddress as o}from"./6962e895962d-getAddress.mjs";import{keccak256 as i}from"./2f240ec8e52d-keccak256.mjs";function m(s){if(s.length!==132||!s.startsWith("0x04"))throw new e({publicKey:s});let r=i(`0x${s.substring(4)}`).substring(26);return o(`0x${r}`)}var e=class extends t{constructor({publicKey:r}){super(`Public key "${r}" is invalid.`,{metaMessages:["- Public key must be uncompressed: 65 bytes with a `0x04` prefix."],name:"publicKeyToAddress.InvalidPublicKeyError"})}};export{e as InvalidPublicKeyError,m as publicKeyToAddress};
+//# sourceMappingURL=publicKeyToAddress.mjs.map

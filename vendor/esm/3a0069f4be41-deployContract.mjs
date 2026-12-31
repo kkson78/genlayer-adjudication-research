@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/wallet/deployContract */
+import{encodeDeployData as c}from"./bb11f0404d0a-encodeDeployData.mjs";import{getAction as s}from"./1ddad8783ea9-getAction.mjs";import{sendTransaction as d}from"./a028e525f727-sendTransaction.mjs";function u(o,a){let{abi:n,args:r,bytecode:e,...t}=a,i=c({abi:n,args:r,bytecode:e});return s(o,d,"sendTransaction")({...t,...t.authorizationList?{to:null}:{},data:i})}export{u as deployContract};
+//# sourceMappingURL=deployContract.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getDelegation */
+import{getAddress as o}from"./6962e895962d-getAddress.mjs";import{size as f}from"./4f2602cfb568-size.mjs";import{slice as d}from"./e8324747277d-slice.mjs";import{getAction as m}from"./1ddad8783ea9-getAction.mjs";import{getCode as s}from"./8b4da08b236d-getCode.mjs";async function l(r,{address:i,blockNumber:t,blockTag:n="latest"}){let e=await m(r,s,"getCode")({address:i,...t!==void 0?{blockNumber:t}:{blockTag:n}});if(e&&f(e)===23&&e.startsWith("0xef0100"))return o(d(e,3,23))}export{l as getDelegation};
+//# sourceMappingURL=getDelegation.mjs.map

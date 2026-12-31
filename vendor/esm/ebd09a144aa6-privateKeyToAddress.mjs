@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/accounts/utils/privateKeyToAddress */
+import{secp256k1 as r}from"./66385398c9f0-secp256k1.mjs";import{bytesToHex as t}from"./0824605dcd18-toHex.mjs";import{publicKeyToAddress as i}from"./8f037ff02dc0-publicKeyToAddress.mjs";function m(e){let o=t(r.getPublicKey(e.slice(2),!1));return i(o)}export{m as privateKeyToAddress};
+//# sourceMappingURL=privateKeyToAddress.mjs.map

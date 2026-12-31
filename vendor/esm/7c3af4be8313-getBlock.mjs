@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getBlock */
+import{BlockNotFoundError as f}from"./c4680792cb13-block.mjs";import{numberToHex as u}from"./0824605dcd18-toHex.mjs";import{formatBlock as c}from"./38449c1715b4-block.mjs";async function B(e,{blockHash:t,blockNumber:r,blockTag:m=e.experimental_blockTag??"latest",includeTransactions:s}={}){let a=s??!1,n=r!==void 0?u(r):void 0,o=null;if(t?o=await e.request({method:"eth_getBlockByHash",params:[t,a]},{dedupe:!0}):o=await e.request({method:"eth_getBlockByNumber",params:[n||m,a]},{dedupe:!!n}),!o)throw new f({blockHash:t,blockNumber:r});return(e.chain?.formatters?.block?.format||c)(o,"getBlock")}export{B as getBlock};
+//# sourceMappingURL=getBlock.mjs.map

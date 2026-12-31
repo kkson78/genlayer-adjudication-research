@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/abi/formatAbiItemWithArgs */
+import{stringify as o}from"./d39b6c49709f-stringify.mjs";function p({abiItem:n,args:r,includeFunctionName:f=!0,includeName:i=!1}){if("name"in n&&"inputs"in n&&n.inputs)return`${f?n.name:""}(${n.inputs.map((e,t)=>`${i&&e.name?`${e.name}: `:""}${typeof r[t]=="object"?o(r[t]):r[t]}`).join(", ")})`}export{p as formatAbiItemWithArgs};
+//# sourceMappingURL=formatAbiItemWithArgs.mjs.map

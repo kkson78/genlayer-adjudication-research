@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/accounts/utils/sign */
+import{secp256k1 as u}from"./66385398c9f0-secp256k1.mjs";import{isHex as c}from"./6dd40459467c-isHex.mjs";import{hexToBytes as f}from"./fc2eabc8f205-toBytes.mjs";import{numberToHex as s}from"./0824605dcd18-toHex.mjs";import{serializeSignature as p}from"./a31d742db697-serializeSignature.mjs";var e=!1;function h(r){if(!r)throw new Error("must be a `true` or a hex value.");e=r}async function E({hash:r,privateKey:n,to:t="object"}){let{r:a,s:m,recovery:o}=u.sign(r.slice(2),n.slice(2),{lowS:!0,extraEntropy:c(e,{strict:!1})?f(e):e}),i={r:s(a,{size:32}),s:s(m,{size:32}),v:o?28n:27n,yParity:o};return t==="bytes"||t==="hex"?p({...i,to:t}):i}export{h as setSignEntropy,E as sign};
+//# sourceMappingURL=sign.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/authorization/hashAuthorization */
+import{concatHex as i}from"./1b22ebcb8425-concat.mjs";import{hexToBytes as m}from"./fc2eabc8f205-toBytes.mjs";import{numberToHex as c}from"./0824605dcd18-toHex.mjs";import{toRlp as d}from"./918e7b0ec767-toRlp.mjs";import{keccak256 as f}from"./2f240ec8e52d-keccak256.mjs";function b(o){let{chainId:t,nonce:r,to:s}=o,e=o.contractAddress??o.address,n=f(i(["0x05",d([t?c(t):"0x",e,r?c(r):"0x"])]));return s==="bytes"?m(n):n}export{b as hashAuthorization};
+//# sourceMappingURL=hashAuthorization.mjs.map

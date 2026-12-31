@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getCode */
+import{formatBlockParameter as f}from"./5eb42e39e6ad-formatBlockParameter.mjs";async function m(o,{address:r,blockHash:e,blockNumber:t,blockTag:d="latest",requireCanonical:a}){let i=f({blockHash:e,blockNumber:t,blockTag:d,requireCanonical:a}),n=await o.request({method:"eth_getCode",params:[r,i]},{dedupe:typeof t=="bigint"||e!==void 0});if(n!=="0x")return n}export{m as getCode};
+//# sourceMappingURL=getCode.mjs.map

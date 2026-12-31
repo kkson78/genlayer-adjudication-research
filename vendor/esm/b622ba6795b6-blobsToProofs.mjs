@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/blob/blobsToProofs */
+import{hexToBytes as b}from"./fc2eabc8f205-toBytes.mjs";import{bytesToHex as y}from"./0824605dcd18-toHex.mjs";function h(t){let{kzg:m}=t,c=t.to??(typeof t.blobs[0]=="string"?"hex":"bytes"),s=typeof t.blobs[0]=="string"?t.blobs.map(o=>b(o)):t.blobs,i=typeof t.commitments[0]=="string"?t.commitments.map(o=>b(o)):t.commitments,n=[];for(let o=0;o<s.length;o++){let f=s[o],l=i[o];n.push(Uint8Array.from(m.computeBlobKzgProof(f,l)))}return c==="bytes"?n:n.map(o=>y(o))}export{h as blobsToProofs};
+//# sourceMappingURL=blobsToProofs.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/signature/parseSignature */
+import{secp256k1 as u}from"./66385398c9f0-secp256k1.mjs";import{numberToHex as e}from"./0824605dcd18-toHex.mjs";function c(i){let{r:t,s:n}=u.Signature.fromCompact(i.slice(2,130)),r=+`0x${i.slice(130)}`,[o,s]=(()=>{if(r===0||r===1)return[void 0,r];if(r===27)return[BigInt(r),0];if(r===28)return[BigInt(r),1];throw new Error("Invalid yParityOrV value")})();return typeof o<"u"?{r:e(t,{size:32}),s:e(n,{size:32}),v:o,yParity:s}:{r:e(t,{size:32}),s:e(n,{size:32}),yParity:s}}export{c as parseSignature};
+//# sourceMappingURL=parseSignature.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/signature/verifyHash */
+import{getAddress as s}from"./6962e895962d-getAddress.mjs";import{isAddressEqual as t}from"./2e2c2a48893b-isAddressEqual.mjs";import{recoverAddress as i}from"./db96ed11c698-recoverAddress.mjs";async function f({address:r,hash:e,signature:o}){return t(s(r),await i({hash:e,signature:o}))}export{f as verifyHash};
+//# sourceMappingURL=verifyHash.mjs.map

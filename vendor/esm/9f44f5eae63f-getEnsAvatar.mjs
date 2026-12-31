@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/ens/getEnsAvatar */
+import{parseAvatarRecord as m}from"./666a22e5e25a-parseAvatarRecord.mjs";import{getAction as u}from"./1ddad8783ea9-getAction.mjs";import{getEnsText as f}from"./462a6f95734b-getEnsText.mjs";async function y(t,{blockNumber:a,blockTag:e,assetGatewayUrls:n,name:o,gatewayUrls:c,strict:i,universalResolverAddress:s}){let r=await u(t,f,"getEnsText")({blockNumber:a,blockTag:e,key:"avatar",name:o,universalResolverAddress:s,gatewayUrls:c,strict:i});if(!r)return null;try{return await m(t,{record:r,gatewayUrls:n})}catch{return null}}export{y as getEnsAvatar};
+//# sourceMappingURL=getEnsAvatar.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/wait */
+import{getAbortError as n}from"./53e9de575964-utils.mjs";async function a(m,{signal:t}={}){return new Promise((u,e)=>{if(t?.aborted){e(n(t));return}let o=()=>t?.removeEventListener("abort",r),c=setTimeout(()=>{o(),u()},Math.min(m,2**31-1)),r=()=>{clearTimeout(c),o(),e(n(t))};t?.addEventListener("abort",r,{once:!0})})}export{a as wait};
+//# sourceMappingURL=wait.mjs.map

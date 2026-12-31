@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/signature/verifyTypedData */
+import{getAddress as i}from"./6962e895962d-getAddress.mjs";import{isAddressEqual as m}from"./2e2c2a48893b-isAddressEqual.mjs";import{recoverTypedDataAddress as p}from"./1f2cd255c68d-recoverTypedDataAddress.mjs";async function c(r){let{address:e,domain:s,message:a,primaryType:t,signature:d,types:o}=r;return m(i(e),await p({domain:s,message:a,primaryType:t,signature:d,types:o}))}export{c as verifyTypedData};
+//# sourceMappingURL=verifyTypedData.mjs.map

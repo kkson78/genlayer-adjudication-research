@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/verifyTypedData */
+import{getAction as p}from"./1ddad8783ea9-getAction.mjs";import{hashTypedData as h}from"./4191fb275a0a-hashTypedData.mjs";import{verifyHash as d}from"./7a936e1f769a-verifyHash.mjs";async function v(a,t){let{address:r,factory:e,factoryData:o,signature:s,message:y,primaryType:f,types:i,domain:c,...m}=t,n=h({message:y,primaryType:f,types:i,domain:c});return p(a,d,"verifyHash")({address:r,factory:e,factoryData:o,hash:n,signature:s,...m})}export{v as verifyTypedData};
+//# sourceMappingURL=verifyTypedData.mjs.map

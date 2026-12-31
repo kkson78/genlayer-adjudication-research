@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/verifyMessage */
+import{getAction as c}from"./1ddad8783ea9-getAction.mjs";import{hashMessage as h}from"./5aa393e551fc-hashMessage.mjs";import{verifyHash as m}from"./7a936e1f769a-verifyHash.mjs";async function g(r,{address:o,message:t,factory:a,factoryData:e,signature:s,...f}){let i=h(t);return c(r,m,"verifyHash")({address:o,factory:a,factoryData:e,hash:i,signature:s,...f})}export{g as verifyMessage};
+//# sourceMappingURL=verifyMessage.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getBlockTransactionCount */
+import{hexToNumber as u}from"./c4c366cb0da1-fromHex.mjs";import{numberToHex as m}from"./0824605dcd18-toHex.mjs";async function i(t,{blockHash:o,blockNumber:n,blockTag:a="latest"}={}){let r=n!==void 0?m(n):void 0,e;return o?e=await t.request({method:"eth_getBlockTransactionCountByHash",params:[o]},{dedupe:!0}):e=await t.request({method:"eth_getBlockTransactionCountByNumber",params:[r||a]},{dedupe:!!r}),u(e)}export{i as getBlockTransactionCount};
+//# sourceMappingURL=getBlockTransactionCount.mjs.map

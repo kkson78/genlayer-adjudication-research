@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/signature/parseErc6492Signature */
+import{decodeAbiParameters as a}from"./876694952055-decodeAbiParameters.mjs";import{isErc6492Signature as i}from"./b6f94daaaa13-isErc6492Signature.mjs";function n(r){if(!i(r))return{signature:r};let[e,t,s]=a([{type:"address"},{type:"bytes"},{type:"bytes"}],r);return{address:e,data:t,signature:s}}export{n as parseErc6492Signature};
+//# sourceMappingURL=parseErc6492Signature.mjs.map

@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/abi/decodeFunctionResult */
+import{AbiFunctionNotFoundError as u,AbiFunctionOutputsNotFoundError as a}from"./ea423ea50e25-abi.mjs";import{decodeAbiParameters as s}from"./876694952055-decodeAbiParameters.mjs";import{getAbiItemInternal as m}from"./f7bf3e78d329-getAbiItem.mjs";var e="/docs/contract/decodeFunctionResult";function h(c){let{abi:r,args:d,functionName:o,data:f}=c,n=r[0];if(o){let i=m({abi:r,args:d,name:o},"function");if(!i)throw new u(o,{docsPath:e});n=i}if(n.type!=="function")throw new u(void 0,{docsPath:e});if(!n.outputs)throw new a(n.name,{docsPath:e});let t=s(n.outputs,f);if(t&&t.length>1)return t;if(t&&t.length===1)return t[0]}export{h as decodeFunctionResult};
+//# sourceMappingURL=decodeFunctionResult.mjs.map

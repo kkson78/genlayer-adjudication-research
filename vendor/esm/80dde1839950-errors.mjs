@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/ens/errors */
+import{BaseError as a}from"./67ffdb6fc7f3-base.mjs";import{ContractFunctionRevertedError as t}from"./0216afb193d2-contract.mjs";function u(e){if(!(e instanceof a))return!1;let r=e.walk(o=>o instanceof t);return r instanceof t?r.data?.errorName==="HttpError"||r.data?.errorName==="ResolverError"||r.data?.errorName==="ResolverNotContract"||r.data?.errorName==="ResolverNotFound"||r.data?.errorName==="ReverseAddressMismatch"||r.data?.errorName==="UnsupportedResolverProfile":!1}export{u as isNullUniversalResolverError};
+//# sourceMappingURL=errors.mjs.map

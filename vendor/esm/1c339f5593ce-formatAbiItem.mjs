@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/abi/formatAbiItem */
+import{InvalidDefinitionTypeError as o}from"./ea423ea50e25-abi.mjs";function p(t,{includeName:n=!1}={}){if(t.type!=="function"&&t.type!=="event"&&t.type!=="error")throw new o(t.type);return`${t.name}(${e(t.inputs,{includeName:n})})`}function e(t,{includeName:n=!1}={}){return t?t.map(r=>f(r,{includeName:n})).join(n?", ":","):""}function f(t,{includeName:n}){return t.type.startsWith("tuple")?`(${e(t.components,{includeName:n})})${t.type.slice(5)}`:t.type+(n&&t.name?` ${t.name}`:"")}export{p as formatAbiItem,e as formatAbiParams};
+//# sourceMappingURL=formatAbiItem.mjs.map

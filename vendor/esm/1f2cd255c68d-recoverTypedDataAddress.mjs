@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/utils/signature/recoverTypedDataAddress */
+import{hashTypedData as p}from"./4191fb275a0a-hashTypedData.mjs";import{recoverAddress as d}from"./db96ed11c698-recoverAddress.mjs";async function i(r){let{domain:e,message:s,primaryType:a,signature:o,types:t}=r;return d({hash:p({domain:e,message:s,primaryType:a,types:t}),signature:o})}export{i as recoverTypedDataAddress};
+//# sourceMappingURL=recoverTypedDataAddress.mjs.map

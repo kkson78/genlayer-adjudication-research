@@ -1,0 +1,3 @@
+/* esm.sh - viem@2.58.18/_esm/actions/public/getTransactionCount */
+import{formatBlockParameter as u}from"./5eb42e39e6ad-formatBlockParameter.mjs";import{hexToNumber as c}from"./c4c366cb0da1-fromHex.mjs";async function p(o,{address:n,blockHash:t,blockNumber:e,blockTag:r="latest",requireCanonical:a}){let i=u({blockHash:t,blockNumber:e,blockTag:r,requireCanonical:a}),m=await o.request({method:"eth_getTransactionCount",params:[n,i]},{dedupe:typeof e=="bigint"||t!==void 0});return c(m)}export{p as getTransactionCount};
+//# sourceMappingURL=getTransactionCount.mjs.map
