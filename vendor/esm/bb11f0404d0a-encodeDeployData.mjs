@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/abi/encodeDeployData */
-import{AbiConstructorNotFoundError as a,AbiConstructorParamsNotFoundError as p}from"./ea423ea50e25-abi.mjs";import{concatHex as d}from"./1b22ebcb8425-concat.mjs";import{encodeAbiParameters as u}from"./782cbe17ac29-encodeAbiParameters.mjs";var e="/docs/contract/encodeDeployData";function b(c){let{abi:i,args:o,bytecode:r}=c,t=i.find(n=>"type"in n&&n.type==="constructor");if(!o?.length&&!t?.inputs?.length)return r;if(!t)throw new a({docsPath:e});if(!t.inputs?.length)throw new p({docsPath:e});let s=u(t.inputs,o??[]);return d([r,s])}export{b as encodeDeployData};
-//# sourceMappingURL=encodeDeployData.mjs.map

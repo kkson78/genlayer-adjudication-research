@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/public/getBlockReceipts */
-import{BlockNotFoundError as m}from"./c4680792cb13-block.mjs";import{numberToHex as p}from"./0824605dcd18-toHex.mjs";import{formatTransactionReceipt as s}from"./562568442d2a-transactionReceipt.mjs";async function B(e,{blockHash:t,blockNumber:o,blockTag:a=e.experimental_blockTag??"latest"}={}){let r=o!==void 0?p(o):void 0,n=await e.request({method:"eth_getBlockReceipts",params:[t||r||a]},{dedupe:!!(t||r)});if(!n)throw new m({blockHash:t,blockNumber:o});let i=e.chain?.formatters?.transactionReceipt?.format||s;return n.map(c=>i(c,"getBlockReceipts"))}export{B as getBlockReceipts};
-//# sourceMappingURL=getBlockReceipts.mjs.map

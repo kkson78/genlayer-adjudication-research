@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/wallet/sendCallsSync */
-import{getAction as s}from"./1ddad8783ea9-getAction.mjs";import{sendCalls as l}from"./39a7b4ca851f-sendCalls.mjs";import{waitForCallsStatus as c}from"./fdb3de750a81-waitForCallsStatus.mjs";async function C(o,t){let{chain:a=o.chain}=t,i=t.timeout??Math.max((a?.blockTime??0)*3,5e3),n=await s(o,l,"sendCalls")(t);return await s(o,c,"waitForCallsStatus")({...t,id:n.id,timeout:i})}export{C as sendCallsSync};
-//# sourceMappingURL=sendCallsSync.mjs.map

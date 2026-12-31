@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/public/getProof */
-import{formatBlockParameter as P}from"./5eb42e39e6ad-formatBlockParameter.mjs";import{hexToNumber as i}from"./c6a41e3fb745-utils.mjs";function s(e){return e.map(o=>({...o,value:BigInt(o.value)}))}function t(e){return{...e,balance:e.balance?BigInt(e.balance):void 0,nonce:e.nonce?i(e.nonce):void 0,storageProof:e.storageProof?s(e.storageProof):void 0}}async function h(e,{address:o,blockHash:n,blockNumber:r,blockTag:a="latest",requireCanonical:f,storageKeys:m}){let c=P({blockHash:n,blockNumber:r,blockTag:a,requireCanonical:f}),u=await e.request({method:"eth_getProof",params:[o,m,c]});return t(u)}export{h as getProof};
-//# sourceMappingURL=getProof.mjs.map

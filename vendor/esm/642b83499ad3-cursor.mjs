@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/errors/cursor */
-import{BaseError as o}from"./67ffdb6fc7f3-base.mjs";var t=class extends o{constructor({offset:e}){super(`Offset \`${e}\` cannot be negative.`,{name:"NegativeOffsetError"})}},n=class extends o{constructor({length:e,position:s}){super(`Position \`${s}\` is out of bounds (\`0 < position < ${e}\`).`,{name:"PositionOutOfBoundsError"})}},c=class extends o{constructor({count:e,limit:s}){super(`Recursive read limit of \`${s}\` exceeded (recursive read count: \`${e}\`).`,{name:"RecursiveReadLimitExceededError"})}};export{t as NegativeOffsetError,n as PositionOutOfBoundsError,c as RecursiveReadLimitExceededError};
-//# sourceMappingURL=cursor.mjs.map

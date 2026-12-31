@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/address/isAddressEqual */
-import{InvalidAddressError as e}from"./65fbfdd74d7e-address.mjs";import{isAddress as o}from"./3918b77bc87a-isAddress.mjs";function i(r,s){if(!o(r,{strict:!1}))throw new e({address:r});if(!o(s,{strict:!1}))throw new e({address:s});return r.toLowerCase()===s.toLowerCase()}export{i as isAddressEqual};
-//# sourceMappingURL=isAddressEqual.mjs.map

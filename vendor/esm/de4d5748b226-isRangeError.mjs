@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/public/internal/isRangeError */
-import{BaseError as o}from"./67ffdb6fc7f3-base.mjs";import{HttpRequestError as n,RpcRequestError as s}from"./9869bf8a4b50-request.mjs";function f(r){if(!(r instanceof o))return!0;let t=r.walk(e=>e instanceof n||e instanceof s);return t?t instanceof s&&t.code===429||t instanceof n&&t.status===void 0?!1:t.status!==401&&t.status!==403&&t.status!==429:!0}export{f as isRangeError};
-//# sourceMappingURL=isRangeError.mjs.map

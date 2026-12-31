@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/errors/address */
-import{BaseError as r}from"./67ffdb6fc7f3-base.mjs";var s=class extends r{constructor({address:e}){super(`Address "${e}" is invalid.`,{metaMessages:["- Address must be a hex value of 20 bytes (40 hex characters).","- Address must match its checksum counterpart."],name:"InvalidAddressError"})}};export{s as InvalidAddressError};
-//# sourceMappingURL=address.mjs.map

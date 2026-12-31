@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/blob/toBlobSidecars */
-import{blobsToCommitments as f}from"./ae543002b4ff-blobsToCommitments.mjs";import{blobsToProofs as l}from"./b622ba6795b6-blobsToProofs.mjs";import{toBlobs as p}from"./ab672b6bfca3-toBlobs.mjs";function k(t){let{data:i,kzg:n,to:m}=t,s=t.blobs??p({data:i,to:m}),b=t.commitments??f({blobs:s,kzg:n,to:m}),r=t.proofs??l({blobs:s,commitments:b,kzg:n,to:m}),c=[];for(let o=0;o<s.length;o++)c.push({blob:s[o],commitment:b[o],proof:r[o]});return c}export{k as toBlobSidecars};
-//# sourceMappingURL=toBlobSidecars.mjs.map

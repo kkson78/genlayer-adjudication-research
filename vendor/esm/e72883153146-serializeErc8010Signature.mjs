@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/signature/serializeErc8010Signature */
-import{SignatureErc8010 as h}from"./df0df4c0a72a-erc8010.mjs";import*as o from"./b8c47dd70d88-Signature.mjs";import{hexToBytes as c}from"./fc2eabc8f205-toBytes.mjs";function z(i){let{address:n,data:r,signature:a,to:u="hex"}=i,t=h.wrap({authorization:{address:i.authorization.address,chainId:i.authorization.chainId,nonce:BigInt(i.authorization.nonce),r:BigInt(i.authorization.r),s:BigInt(i.authorization.s),yParity:i.authorization.yParity??o.vToYParity(Number(i.authorization.v))},data:r,signature:a,to:n});return u==="hex"?t:c(t)}export{z as serializeErc8010Signature};
-//# sourceMappingURL=serializeErc8010Signature.mjs.map

@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/authorization/serializeAuthorizationList */
-import{toHex as o}from"./0824605dcd18-toHex.mjs";import{toYParitySignatureArray as u}from"./4c9555e532b1-serializeTransaction.mjs";function d(r){if(!r||r.length===0)return[];let i=[];for(let e of r){let{chainId:s,nonce:a,...t}=e,c=e.address,n=u({},t);n.length>0&&t.yParity&&(n[0]=o(t.yParity)),i.push([s?o(s):"0x",c,a?o(a):"0x",...n])}return i}export{d as serializeAuthorizationList};
-//# sourceMappingURL=serializeAuthorizationList.mjs.map

@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/ens/packetToBytes */
-import{stringToBytes as s}from"./fc2eabc8f205-toBytes.mjs";function h(o){return`[${o.slice(2)}]`}import{labelhash as c}from"./663c5e64e3dc-labelhash.mjs";function y(o){let l=o.replace(/^\.|\.$/gm,"");if(l.length===0)return new Uint8Array(1);let e=new Uint8Array(s(l).byteLength+2),t=0,i=l.split(".");for(let r=0;r<i.length;r++){let n=s(i[r]);n.byteLength>255&&(n=s(h(c(i[r])))),e[t]=n.length,e.set(n,t+1),t+=n.length+1}return e.byteLength!==t+1?e.slice(0,t+1):e}export{y as packetToBytes};
-//# sourceMappingURL=packetToBytes.mjs.map

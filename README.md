@@ -1,6 +1,8 @@
 # 🛡️ PromptInjectionGuard — 1-Button Web Demo
 
-**Live demo (Korean-first, KR/EN toggle):** https://kkson78.github.io/genlayer-adjudication-research/
+**Live demo (Korean-first, KR/EN toggle):** https://raw.githack.com/kkson78/genlayer-adjudication-research/demo-web/index.html
+
+> GitHub Pages URL (once Pages is enabled for the `demo-web` branch — Settings → Pages → Deploy from a branch → `demo-web` / root): https://kkson78.github.io/genlayer-adjudication-research/
 
 A zero-setup public test bench for **PromptInjectionGuard** — the GenLayer intelligent contract
 *"On-Chain AI Agent Wallet Firewall & Guarded Vault"* (accepted by GenLayer portal review on 2026‑12‑28).
@@ -100,10 +102,10 @@ Accepted contract state before/after: `frozen=False, max_limit=500, checked=2, b
 ## Repo layout
 
 ```
-index.html                        single-page app (Korean default, KR/EN toggle)
-vendor/esm/                       genlayer-js 2.2.1 + viem ESM graph, vendored from esm.sh (no runtime CDN dependency)
-contracts/firewall_playground.py  demo-only companion contract (deployed at 0x5308…Eb25)
-.nojekyll                         GitHub Pages: serve files as-is
+index.html                          single-page app (Korean default, KR/EN toggle)
+vendor/genlayer-js.bundle.mjs       genlayer-js 2.2.1 + viem, bundled by esm.sh (?bundle) into one self-contained ES module (no runtime CDN dependency)
+contracts/firewall_playground.py    demo-only companion contract (deployed at 0x5308…Eb25)
+.nojekyll                           GitHub Pages: serve files as-is
 ```
 
 No build step: it is a static page. To serve locally: `python3 -m http.server` in this folder.

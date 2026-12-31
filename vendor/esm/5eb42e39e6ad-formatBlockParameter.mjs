@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/block/formatBlockParameter */
-import{BaseError as i}from"./67ffdb6fc7f3-base.mjs";import{numberToHex as a}from"./0824605dcd18-toHex.mjs";function l(n){let{blockHash:r,blockNumber:o,blockTag:t,requireCanonical:e}=n;if(e!==void 0&&!r)throw new i("`requireCanonical` can only be provided when `blockHash` is set.");return r?e?{blockHash:r,requireCanonical:e}:{blockHash:r}:typeof o=="bigint"?a(o):t??"latest"}export{l as formatBlockParameter};
-//# sourceMappingURL=formatBlockParameter.mjs.map

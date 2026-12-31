@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/test/reorg */
-import{formatTransactionRequest as s}from"./f7576b38dbea-transactionRequest.mjs";async function p(r,{depth:t,transactions:e=[]}){let a=r.chain?.formatters?.transactionRequest?.format||s;await r.request({method:`${r.mode}_reorg`,params:[t,e.map(({block:m,transaction:o})=>[typeof o=="string"?o:a(o,"reorg"),m])]})}export{p as reorg};
-//# sourceMappingURL=reorg.mjs.map

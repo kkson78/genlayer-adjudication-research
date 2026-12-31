@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/clients/transports/createTransport */
-import{buildRequest as m}from"./11e75658574e-buildRequest.mjs";import{uid as s}from"./c4af9d1b3988-uid.mjs";function b({key:n,methods:i,name:t,request:o,retryCount:r=3,retryDelay:u=150,timeout:c,type:f},p){let d=s();return{config:{key:n,methods:i,name:t,request:o,retryCount:r,retryDelay:u,timeout:c,type:f},request:m(o,{methods:i,retryCount:r,retryDelay:u,uid:d}),value:p}}export{b as createTransport};
-//# sourceMappingURL=createTransport.mjs.map

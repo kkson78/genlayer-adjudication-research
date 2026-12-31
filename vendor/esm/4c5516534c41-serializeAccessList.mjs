@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/transaction/serializeAccessList */
-import{InvalidAddressError as s}from"./65fbfdd74d7e-address.mjs";import{InvalidStorageKeySizeError as l}from"./84ed9241d9f3-transaction.mjs";import{isAddress as f}from"./3918b77bc87a-isAddress.mjs";function a(r){if(!r||r.length===0)return[];let n=[];for(let o=0;o<r.length;o++){let{address:i,storageKeys:e}=r[o];for(let t=0;t<e.length;t++)if(e[t].length-2!==64)throw new l({storageKey:e[t]});if(!f(i,{strict:!1}))throw new s({address:i});n.push([i,e])}return n}export{a as serializeAccessList};
-//# sourceMappingURL=serializeAccessList.mjs.map

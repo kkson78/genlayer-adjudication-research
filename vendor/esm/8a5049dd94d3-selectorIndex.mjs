@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/abi/internal/selectorIndex */
-function f(e,o,u){let s=o.get(e);if(s&&s.abi.length===e.length&&s.abi.every((t,n)=>t===e[n]))return s.items;let c=(()=>{try{let t=new Map;for(let n of e){let r=u(n);if(!r)continue;let i=t.get(r);i?i.push(n):t.set(r,[n])}return t}catch{return}})();return o.set(e,{abi:[...e],items:c}),c}export{f as getSelectorIndex};
-//# sourceMappingURL=selectorIndex.mjs.map

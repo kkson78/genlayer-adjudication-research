@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/signature/verifyMessage */
-import{getAddress as o}from"./6962e895962d-getAddress.mjs";import{isAddressEqual as t}from"./2e2c2a48893b-isAddressEqual.mjs";import{recoverMessageAddress as i}from"./180d54b81642-recoverMessageAddress.mjs";async function f({address:r,message:e,signature:s}){return t(o(r),await i({message:e,signature:s}))}export{f as verifyMessage};
-//# sourceMappingURL=verifyMessage.mjs.map

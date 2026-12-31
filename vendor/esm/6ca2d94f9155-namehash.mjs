@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/ens/namehash */
-import{concat as a}from"./1b22ebcb8425-concat.mjs";import{stringToBytes as m,toBytes as c}from"./fc2eabc8f205-toBytes.mjs";import{bytesToHex as n}from"./0824605dcd18-toHex.mjs";import{keccak256 as i}from"./2f240ec8e52d-keccak256.mjs";import{encodedLabelToLabelhash as f}from"./58e71f2cc6a6-encodedLabelToLabelhash.mjs";function u(r){let t=new Uint8Array(32).fill(0);if(!r)return n(t);let e=r.split(".");for(let o=e.length-1;o>=0;o-=1){let s=f(e[o]),l=s?c(s):i(m(e[o]),"bytes");t=i(a([t,l]),"bytes")}return n(t)}export{u as namehash};
-//# sourceMappingURL=namehash.mjs.map

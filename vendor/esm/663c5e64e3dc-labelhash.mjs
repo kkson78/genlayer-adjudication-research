@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/ens/labelhash */
-import{stringToBytes as t}from"./fc2eabc8f205-toBytes.mjs";import{bytesToHex as e}from"./0824605dcd18-toHex.mjs";import{keccak256 as i}from"./2f240ec8e52d-keccak256.mjs";import{encodedLabelToLabelhash as n}from"./58e71f2cc6a6-encodedLabelToLabelhash.mjs";function c(r){let o=new Uint8Array(32).fill(0);return r?n(r)||i(t(r)):e(o)}export{c as labelhash};
-//# sourceMappingURL=labelhash.mjs.map

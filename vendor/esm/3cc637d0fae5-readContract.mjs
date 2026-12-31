@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/public/readContract */
-import{decodeFunctionResult as m}from"./727160e45e5c-decodeFunctionResult.mjs";import{encodeFunctionData as s}from"./7286bcae0343-encodeFunctionData.mjs";import{getContractError as f}from"./0ec785ca1c80-getContractError.mjs";import{getAction as l}from"./1ddad8783ea9-getAction.mjs";import{call as p}from"./cbb644873254-call.mjs";async function x(n,e){let{abi:t,address:c,args:o,functionName:r,...d}=e,i=s({abi:t,args:o,functionName:r});try{let{data:a}=await l(n,p,"call")({...d,data:i,to:c});return m({abi:t,args:o,functionName:r,data:a||"0x"})}catch(a){throw f(a,{abi:t,address:c,args:o,docsPath:"/docs/contract/readContract",functionName:r})}}export{x as readContract};
-//# sourceMappingURL=readContract.mjs.map

@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/actions/wallet/getCapabilities */
-import{parseAccount as p}from"./c55d9f722e68-parseAccount.mjs";import{numberToHex as m}from"./0824605dcd18-toHex.mjs";async function h(c,s={}){let{account:o=c.account,chainId:e}=s,n=o?p(o):void 0,r=e?[n?.address,[m(e)]]:[n?.address],u=await c.request({method:"wallet_getCapabilities",params:r}),t={};for(let[d,b]of Object.entries(u)){let i={};for(let[a,f]of Object.entries(b))a==="addSubAccount"&&(a="unstable_addSubAccount"),i[a]=f;t[Number(d)]=i}return typeof e=="number"?t[0]?{...t[0],...t[e]}:t[e]:t}export{h as getCapabilities};
-//# sourceMappingURL=getCapabilities.mjs.map

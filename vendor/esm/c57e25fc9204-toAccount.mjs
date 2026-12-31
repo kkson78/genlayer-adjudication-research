@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/accounts/toAccount */
-import{InvalidAddressError as s}from"./65fbfdd74d7e-address.mjs";import{isAddress as a}from"./3918b77bc87a-isAddress.mjs";function r(n){if(typeof n=="string"){if(!a(n,{strict:!1}))throw new s({address:n});return{address:n,type:"json-rpc"}}if(!a(n.address,{strict:!1}))throw new s({address:n.address});return{address:n.address,nonceManager:n.nonceManager,sign:n.sign,signAuthorization:n.signAuthorization,signMessage:n.signMessage,signTransaction:n.signTransaction,signTypedData:n.signTypedData,source:"custom",type:"local"}}export{r as toAccount};
-//# sourceMappingURL=toAccount.mjs.map

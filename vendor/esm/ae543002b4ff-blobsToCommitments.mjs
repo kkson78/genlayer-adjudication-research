@@ -1,3 +1,0 @@
-/* esm.sh - viem@2.58.18/_esm/utils/blob/blobsToCommitments */
-import{hexToBytes as i}from"./fc2eabc8f205-toBytes.mjs";import{bytesToHex as f}from"./0824605dcd18-toHex.mjs";function y(o){let{kzg:s}=o,n=o.to??(typeof o.blobs[0]=="string"?"hex":"bytes"),m=typeof o.blobs[0]=="string"?o.blobs.map(t=>i(t)):o.blobs,b=[];for(let t of m)b.push(Uint8Array.from(s.blobToKzgCommitment(t)));return n==="bytes"?b:b.map(t=>f(t))}export{y as blobsToCommitments};
-//# sourceMappingURL=blobsToCommitments.mjs.map
