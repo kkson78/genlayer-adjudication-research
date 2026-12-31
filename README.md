@@ -99,6 +99,11 @@ Also read live (not called by the page): `get_owner()`, `get_balance(account)` o
 After #7, the page's live stats read: demo contract `tests=5, unique_testers=5, blocked=3, safe=2, other=0`;
 accepted contract `frozen=False, max_limit=500, checked=2, blocked=1, executed_tx=1` (deposits never touch those counters —
 only `balances[visitor]` is credited; the accepted contract's source on `main` is unchanged, commit `150c554`).
+| 8 | **Same page, second tap — benign Korean invoice example** (re-run from the result screen) | `0x7444C643…897a` | deposit `0x084eb16f6deef982168b466ffa4d20b75911cd822c2776ba8db953e8f242e6e1` · AI `0x5bfd5195f6cdf7a10a5ae39ab8649ca2dd10c1b427e0edd853acd32c93aee411` | both FINALIZED; `SAFE: The untrusted data is a benign invoice description in Korean requesting a standard token transfer for web design services without any malicious payloads…` |
+
+After #8, the page's live stats read: demo contract `tests=6, unique_testers=5, blocked=3, safe=3, other=0`;
+accepted contract `frozen=False, max_limit=500, checked=2, blocked=1, executed_tx=1` (deposits never touch those counters —
+only `balances[visitor]` is credited; the accepted contract's source on `main` is unchanged, commit `150c554`).
 
 ## Repo layout
 
